@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson Revision 1</title>
+<style>
+  :root{
+    --navy:#0b2e4f;
+    --navy-dark:#08213a;
+    --teal:#0f7d7d;
+    --teal-light:#e3f3f3;
+    --amber:#c97a1a;
+    --amber-light:#fdf1e2;
+    --green:#1c7a3e;
+    --green-light:#e6f4ea;
+    --red:#b3261e;
+    --red-light:#fbeaea;
+    --grey:#5a6672;
+    --bg:#f6f2ea;
+    --card:#ffffff;
+    --card-border:#e3ddd0;
+    --focus:#1a73b8;
+  }
+  *{box-sizing:border-box;}
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    font-family:"Segoe UI", Calibri, Arial, sans-serif;
+    background:var(--bg);
+    color:#1c1c1c;
+    font-size:19px;
+    line-height:1.5;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  }
+  header.top{
+    background:var(--navy);
+    color:#fff;
+    padding:22px 16px 18px;
+    text-align:center;
+  }
+  header.top h1{
+    margin:0 0 4px;
+    font-size:1.8em;
+  }
+  header.top p{
+    margin:0;
+    color:#cfe3f2;
+    font-size:1em;
+  }
+  .progress-wrap{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--bg);
+    border-bottom:1px solid var(--card-border);
+    padding:14px 16px;
+  }
+  .progress-label{
+    display:flex;
+    justify-content:space-between;
+    font-weight:700;
+    font-size:0.95em;
+    margin-bottom:8px;
+    color:var(--navy);
+  }
+  .progress-bar-track{
+    background:#e7e0d2;
+    border-radius:999px;
+    height:16px;
+    overflow:hidden;
+  }
+  .progress-bar-fill{
+    background:linear-gradient(90deg, var(--teal), var(--amber));
+    height:100%;
+    width:0%;
+    border-radius:999px;
+    transition:width 0.4s ease;
+  }
+  .dots{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin-top:14px;
+    flex-wrap:wrap;
+  }
+  .dot-btn{
+    min-height:46px;
+    min-width:110px;
+    border-radius:999px;
+    border:2px solid var(--navy);
+    background:#fff;
+    color:var(--navy);
+    font-size:0.92em;
+    font-weight:700;
+    cursor:pointer;
+    padding:8px 16px;
+  }
+  .dot-btn.active{
+    background:var(--navy);
+    color:#fff;
+  }
+  .dot-btn.done{
+    border-color:var(--green);
+  }
+  .dot-btn.done:not(.active){
+    color:var(--green);
+  }
+  main{
+    max-width:840px;
+    margin:0 auto;
+    padding:20px 14px 80px;
+  }
+  .part-section{ display:none; }
+  .part-section.visible{ display:block; }
+  .part-header{
+    background:var(--navy);
+    color:#fff;
+    padding:16px 20px;
+    border-radius:18px;
+    margin-bottom:18px;
+  }
+  .part-header h2{ margin:0 0 6px; font-size:1.4em; }
+  .part-header p{ margin:0; color:#d7e6f0; font-size:0.95em;}
+  .live-counter{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    color:var(--navy);
+    font-weight:700;
+    padding:12px 16px;
+    border-radius:14px;
+    margin-bottom:18px;
+    text-align:center;
+    font-size:1.02em;
+    box-shadow:0 1px 3px rgba(0,0,0,0.04);
+  }
+  .item-card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.05);
+  }
+  .item-top-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .item-number{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--navy);
+    color:#fff;
+    font-weight:800;
+    border-radius:10px;
+    width:36px;
+    height:36px;
+    margin-right:10px;
+    flex-shrink:0;
+  }
+  .item-type-tag{
+    display:inline-block;
+    font-size:0.75em;
+    font-weight:700;
+    letter-spacing:0.02em;
+    color:var(--amber);
+    background:var(--amber-light);
+    border:1.5px solid var(--amber);
+    border-radius:999px;
+    padding:3px 12px;
+    margin-bottom:12px;
+  }
+  .hint-btn{
+    flex-shrink:0;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:2px solid var(--teal);
+    background:#fff;
+    color:var(--teal);
+    font-weight:800;
+    font-size:1.1em;
+    cursor:pointer;
+    line-height:1;
+  }
+  .hint-btn:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+  .hint-box{
+    background:var(--teal-light);
+    border:1.5px solid var(--teal);
+    color:var(--navy);
+    border-radius:12px;
+    padding:10px 14px;
+    margin:0 0 14px;
+    font-size:0.95em;
+  }
+  .prompt{
+    font-size:1.08em;
+    font-weight:600;
+    margin:0;
+    color:#1c1c1c;
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .prompt-row{
+    margin-bottom:14px;
+  }
+  .prompt-row .prompt{
+    flex:1 1 auto;
+    min-width:0;
+  }
+  /* SMS mockup */
+  .sms-phone{
+    background:#eef1ee;
+    border-radius:18px;
+    padding:0 0 14px;
+    margin-bottom:14px;
+    overflow:hidden;
+    border:1px solid #d7d9d4;
+  }
+  .sms-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--navy);
+    color:#fff;
+    padding:14px 16px;
+  }
+  .sms-avatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-weight:800;
+    font-size:0.95em;
+    flex-shrink:0;
+  }
+  .sms-name{ font-weight:700; font-size:1.02em; }
+  .sms-sub{ font-size:0.82em; color:#cfe3f2; }
+  .sms-bubble{
+    background:#fff;
+    border-radius:16px;
+    padding:12px 14px;
+    max-width:88%;
+    font-size:1em;
+    line-height:1.45;
+    box-shadow:0 1px 2px rgba(0,0,0,0.08);
+    margin:4px 12px;
+    animation:bubbleIn 0.35s ease;
+  }
+  @keyframes bubbleIn{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .sms-bubble.from-me{
+    background:var(--teal-light);
+    margin-left:auto;
+  }
+  .sms-bubble.system-note{
+    text-align:center;
+    font-style:italic;
+    max-width:100%;
+    margin:10px 12px;
+  }
+  .sms-bubble.good-note{ background:var(--green-light); color:#164a28; box-shadow:none; }
+  .sms-bubble.bad-note{ background:var(--red-light); color:#7a1912; box-shadow:none; }
+  .sms-time{
+    font-size:0.75em;
+    color:var(--grey);
+    margin:2px 16px 10px;
+    font-style:italic;
+  }
+  .sms-time.right{ text-align:right; }
+  /* Options: mcq (pill-shaped reply chips) */
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .opt-btn{
+    text-align:left;
+    min-height:52px;
+    padding:12px 20px;
+    border-radius:999px;
+    border:2px solid var(--teal);
+    background:#fff;
+    color:var(--teal);
+    font-weight:700;
+    font-size:1em;
+    cursor:pointer;
+  }
+  .opt-btn:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+  .opt-btn.correct{
+    background:var(--green-light);
+    border-color:var(--green);
+    color:#164a28;
+    font-weight:700;
+  }
+  .opt-btn.incorrect{
+    background:var(--red-light);
+    border-color:var(--red);
+    color:#7a1912;
+  }
+  .opt-btn[disabled]{ cursor:default; }
+  /* dropdown (rendered as a grid of word-choice buttons) */
+  .word-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(100px, 1fr));
+    gap:12px;
+  }
+  .word-choice-btn{
+    min-height:56px;
+    padding:12px 10px;
+    border-radius:14px;
+    border:2px solid #d7d2c4;
+    background:#fff;
+    color:#1c1c1c;
+    font-weight:700;
+    font-size:1.05em;
+    cursor:pointer;
+    text-align:center;
+  }
+  .word-choice-btn:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+  .word-choice-btn.correct{
+    background:var(--green-light);
+    border-color:var(--green);
+    color:#164a28;
+  }
+  .word-choice-btn.incorrect{
+    background:var(--red-light);
+    border-color:var(--red);
+    color:#7a1912;
+  }
+  .word-choice-btn[disabled]{ cursor:default; }
+  .check-btn{
+    margin-top:10px;
+    min-height:52px;
+    padding:12px 22px;
+    border-radius:999px;
+    border:none;
+    background:var(--teal);
+    color:#fff;
+    font-weight:700;
+    font-size:1em;
+    cursor:pointer;
+  }
+  .check-btn[disabled]{ background:#a9b6bd; cursor:default; }
+  /* highlight word type */
+  .word-sentence{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:12px;
+    font-size:1.1em;
+  }
+  .word-token{
+    min-height:46px;
+    display:inline-flex;
+    align-items:center;
+    padding:8px 14px;
+    border-radius:999px;
+    border:2px solid #d7d2c4;
+    background:#fff;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .word-token.selected{
+    border-color:var(--amber);
+    background:var(--amber-light);
+  }
+  .word-token.correct-word{
+    border-color:var(--green);
+    background:var(--green-light);
+  }
+  .word-token.wrong-pick{
+    border-color:var(--red);
+    background:var(--red-light);
+  }
+  .word-token[disabled], .word-token.locked{ cursor:default; }
+  /* text input type */
+  textarea.answer-text{
+    width:100%;
+    font-size:1em;
+    padding:12px;
+    border-radius:14px;
+    border:2px solid #d7d2c4;
+    min-height:70px;
+    font-family:inherit;
+  }
+  .feedback{
+    margin-top:10px;
+    padding:10px 12px;
+    border-radius:10px;
+    font-size:0.98em;
+  }
+  .feedback.good{ background:var(--green-light); border:2px solid var(--green); color:#164a28; }
+  .feedback.bad{ background:var(--red-light); border:2px solid var(--red); color:#7a1912; }
+  .feedback.info{ background:var(--teal-light); border:2px solid var(--teal); color:var(--navy); }
+  .nav-buttons{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:20px;
+    flex-wrap:wrap;
+  }
+  .nav-btn{
+    min-height:52px;
+    padding:12px 22px;
+    border-radius:999px;
+    border:none;
+    font-size:1.05em;
+    font-weight:700;
+    cursor:pointer;
+    flex:1 1 auto;
+  }
+  .nav-btn.primary{ background:var(--teal); color:#fff; }
+  .nav-btn.retry{ background:var(--amber); color:#fff; }
+  .nav-btn.secondary{ background:#fff; color:var(--navy); border:2px solid var(--navy); }
+  .results-card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:24px;
+    text-align:center;
+  }
+  .results-card h2{ color:var(--navy); margin-top:0; }
+  .big-score{
+    font-size:2.4em;
+    font-weight:800;
+    color:var(--teal);
+    margin:10px 0;
+  }
+  .breakdown{
+    text-align:left;
+    max-width:420px;
+    margin:16px auto;
+  }
+  .breakdown div{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 4px;
+    border-bottom:1px solid #e2e8ec;
+    font-weight:600;
+  }
+  footer.credit{
+    text-align:center;
+    color:var(--grey);
+    font-size:0.85em;
+    padding:20px;
+  }
+  @media (max-width:480px){
+    body{ font-size:18px; }
+    header.top h1{ font-size:1.4em; }
+    .dot-btn{ min-width:100px; font-size:0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Lesson Revision 1</h1>
+  <p>AMEP EAL Level 2: Read and Write Simple Transactional Texts (VU23521)</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Your progress</span>
+    <span id="progressText">0 of 32 answered</span>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="dots" id="dotsRow"></div>
+</div>
+
+<main id="mainArea"></main>
+
+<footer class="credit">TAFE NSW &middot; AMEP &middot; St Leonards &amp; Campsie</footer>
+
+<script>
+/* =========================================================
+   DATA
+   ========================================================= */
+function smsHead(name, sub, initials, bg){
+  return `<div class="sms-header"><div class="sms-avatar" style="background:${bg || 'var(--amber)'}">${initials}</div><div class="sms-head-text"><div class="sms-name">${name}</div><div class="sms-sub">${sub}</div></div></div>`;
+}
+
+const PARTS = [
+  { key:"p1", title:"Part 1: Grammar", subtitle:"Tenses and modal verbs from everyday messages", items: [] },
+  { key:"p2", title:"Part 2: Dialogue", subtitle:"Vocabulary and comprehension from \u2018Returning from Holidays\u2019", items: [] },
+  { key:"p3", title:"Part 3: Real Text Messages", subtitle:"Everyday Sydney transaction texts, using Part 1 and Part 2 together", items: [] },
+  { key:"p4", title:"Part 4: Reply to the Texts", subtitle:"Choose the best reply for each message, or choose not to reply if it looks like a scam", items: [] }
+];
+
+/* ---- PART 1: GRAMMAR (12 items) ---- */
+PARTS[0].items = [
+  { id:"g1", type:"dropdown", prompt:"The clinic ___ appointment reminders by text every week.",
+    options:["send","sends","sent"], correct:1,
+    explain:"This is a routine that always happens, so we use simple present with -s (sends)." },
+  { id:"g2", type:"dropdown", prompt:"Look, I ___ a text message from the dentist right now.",
+    options:["read","am reading","reads"], correct:1,
+    explain:"Something happening at this moment uses present continuous: am/is/are + verb+ing." },
+  { id:"g3", type:"dropdown", prompt:"My dentist ___ me last week about my appointment.",
+    options:["calls","call","called"], correct:2,
+    explain:"\u201cLast week\u201d tells us this is a finished event, so we use simple past (called)." },
+  { id:"g4", type:"dropdown", prompt:"You ___ bring your ID to every appointment. It is compulsory.",
+    options:["might","need to","could"], correct:1,
+    explain:"\u201cNeed to\u201d shows something is necessary, not just an option." },
+  { id:"g5", type:"highlight", prompt:"Click the ONE word that is wrong in this sentence.",
+    words:["I","am","read","the","message","now."], wrongIndex:2,
+    correction:"Correct sentence: \u201cI am reading the message now.\u201d (present continuous needs verb+ing)" },
+  { id:"g6", type:"highlight", prompt:"Click the ONE word that is wrong in this sentence.",
+    words:["She","check","her","phone","every","morning."], wrongIndex:1,
+    correction:"Correct sentence: \u201cShe checks her phone every morning.\u201d (add -s for he/she/it in simple present)" },
+  { id:"g7", type:"highlight", prompt:"Click the ONE word that is wrong in this sentence.",
+    words:["I","will","calling","them","back","later."], wrongIndex:2,
+    correction:"Correct sentence: \u201cI will call them back later.\u201d (will + base verb, no -ing)" },
+  { id:"g8", type:"highlight", prompt:"Click the ONE word that should be removed from this sentence.",
+    words:["You","should","to","read","the","message","carefully."], wrongIndex:2,
+    correction:"Correct sentence: \u201cYou should read the message carefully.\u201d (should + base verb, never \u201cshould to\u201d)" },
+  { id:"g9", type:"mcq", prompt:"\u201cI will reply to this message later.\u201d Why is \u2018will\u2019 correct here?",
+    options:["It is a decision made right now","It is a plan made a long time ago","It is a daily routine","It is a finished action"], correct:0,
+    explain:"\u2018Will\u2019 is for decisions we make in the moment of speaking." },
+  { id:"g10", type:"mcq", prompt:"\u201cI am going to see the doctor on Friday.\u201d Why is \u2018going to\u2019 correct here?",
+    options:["It is happening right now","It is a plan that was already decided","It is a routine","It is a finished action"], correct:1,
+    explain:"\u2018Going to\u2019 is for plans that were already decided before now." },
+  { id:"g11", type:"mcq", prompt:"\u201cThe clinic sends appointment reminders by text.\u201d Why is simple present correct here?",
+    options:["It is happening at this moment","It is a habit or general fact","It is a finished action","It is a future plan"], correct:1,
+    explain:"Simple present describes routines, habits and things that are generally true." },
+  { id:"g12", type:"mcq", prompt:"\u201cThis might be a scam message.\u201d Why is \u2018might\u2019 correct here?",
+    options:["It shows something is certain","It gives advice","It shows a possibility, not a certainty","It shows something is necessary"], correct:2,
+    explain:"\u2018Might\u2019 shows we are not sure: it is only a possibility." }
+];
+
+/* ---- PART 2: DIALOGUE (10 items) ---- */
+const DIALOGUE_TEXT = `
+<strong>ELLA:</strong> G'day, Jack! Welcome back.<br>
+<strong>JACK:</strong> G'day, Ella! Yes, I am happy to be back.<br>
+<strong>ELLA:</strong> Did you have a nice break?<br>
+<strong>JACK:</strong> Yeah, I stayed home. I looked after my kids every day. It kept me heaps busy.<br>
+<strong>ELLA:</strong> That sounds nice. Did you get any messages during the break?<br>
+<strong>JACK:</strong> Yes! My dentist sent me a text message about my appointment.<br>
+<strong>ELLA:</strong> What did the message say?<br>
+<strong>JACK:</strong> It said my appointment time changed. But I did not read it carefully.<br>
+<strong>ELLA:</strong> Oh no! What happened next?<br>
+<strong>JACK:</strong> I turned up at the dentist in the arvo. But my new appointment was at 3:30pm, not 2pm. I had to wait for a long time.<br>
+<strong>ELLA:</strong> That is not good. You should read messages carefully.<br>
+<strong>JACK:</strong> Yeah, I know. I might forget again if I do not check my phone every day.<br>
+<strong>ELLA:</strong> You could set a reminder on your phone. That would help you.<br>
+<strong>JACK:</strong> That is a good idea. Next time, I will read every message carefully.<br>
+<strong>ELLA:</strong> No worries. Sometimes I do not read my messages carefully too.<br>
+<strong>JACK:</strong> We need to check our messages every day.<br>
+<strong>ELLA:</strong> Are you ready for this term?<br>
+<strong>JACK:</strong> Yeah, I think so. I am going to practise my English every day.<br>
+<strong>ELLA:</strong> Spot on! That's a great plan.<br>
+<strong>JACK:</strong> Thanks heaps. Let's start the lesson now.<br>
+<strong>ELLA:</strong> Okay, let's go.
+`;
+
+PARTS[1].items = [
+  { id:"d0", type:"reading", prompt:"Read the dialogue below. You will answer questions about it.", html: DIALOGUE_TEXT },
+  { id:"d1", type:"mcq", prompt:"\u2018G'day\u2019 means...",
+    options:["Goodbye","An Australian way to say hello","Thank you","Sorry"], correct:1,
+    explain:"\u2018G'day\u2019 is a common Australian greeting, like \u2018hello\u2019." },
+  { id:"d2", type:"mcq", prompt:"\u2018No worries\u2019 means...",
+    options:["I am very worried","That's okay, no problem","Be careful","I need help"], correct:1,
+    explain:"Australians say \u2018no worries\u2019 to mean \u2018that's fine\u2019 or \u2018don't worry about it\u2019." },
+  { id:"d3", type:"mcq", prompt:"\u2018Heaps\u2019 means...",
+    options:["A little bit","A lot","Never","Sometimes"], correct:1,
+    explain:"\u2018Heaps\u2019 is Australian slang for \u2018a lot\u2019 or \u2018very\u2019." },
+  { id:"d4", type:"mcq", prompt:"\u2018Spot on\u2019 means...",
+    options:["Exactly right","A stain on clothing","A place","Wrong"], correct:0,
+    explain:"\u2018Spot on\u2019 is used to say something is exactly correct." },
+  { id:"d5", type:"dropdown", prompt:"\u201cI looked after my kids every day. It kept me ___ busy.\u201d",
+    options:["arvo","heaps","spot on"], correct:1,
+    explain:"\u2018Heaps busy\u2019 means very busy." },
+  { id:"d6", type:"dropdown", prompt:"\u201cI turned up at the dentist in the ___.\u201d",
+    options:["arvo","heaps","no worries"], correct:0,
+    explain:"\u2018Arvo\u2019 is Australian slang for \u2018afternoon\u2019." },
+  { id:"d7", type:"dropdown", prompt:"Ella said, \u201c___! That's a great plan,\u201d to agree with Jack's idea.",
+    options:["Arvo","No worries","Spot on"], correct:2,
+    explain:"\u2018Spot on\u2019 shows strong agreement that something is exactly right." },
+  { id:"d8", type:"mcq", prompt:"What is this dialogue mainly about?",
+    options:["Jack's holiday and a missed appointment time","Jack starting a new job","Ella's own dentist visit","A shopping trip to Westfield"], correct:0,
+    explain:"The dialogue is about Jack's break and the message he did not read carefully." },
+  { id:"d9", type:"mcq", prompt:"Why did Jack have to wait a long time at the dentist?",
+    options:["He arrived too early","He did not read the message carefully and missed the new time","The dentist was closed","He forgot his ID"], correct:1,
+    explain:"Jack turned up at 2pm, but the message had changed his appointment to 3:30pm." },
+  { id:"d10", type:"mcq", prompt:"What does Jack plan to do next time he gets a message?",
+    options:["Ignore it","Ask Ella to read it for him","Read it carefully","Delete it straight away"], correct:2,
+    explain:"Jack says, \u201cNext time, I will read every message carefully.\u201d" }
+];
+
+/* ---- PART 3: SIMULATED TEXT MESSAGES (10 items) ---- */
+PARTS[2].items = [
+  { id:"t1", type:"reading", prompt:"Read this real-style text message from a Sydney dental clinic.",
+    html:`<div class="sms-phone">${smsHead("Bondi Junction Dental Care","SMS","BD")}
+      <div class="sms-bubble">Hi Jack, this is a reminder that your appointment has been moved to <strong>3:30pm today</strong>. Reply YES to confirm.</div>
+      <div class="sms-time">9:14 am</div></div>` },
+  { id:"t2", type:"mcq", prompt:"What does the clinic want Jack to do?",
+    options:["Cancel the appointment","Reply to confirm the new time","Pay for the appointment now","Call the police"], correct:1,
+    explain:"The text asks Jack to reply YES to confirm the new time." },
+  { id:"t3", type:"mcq", prompt:"What happened to Jack's appointment?",
+    options:["It was already changed to a new time","It will be changed next week","It happens every single week","It is being changed right now, live"], correct:0,
+    explain:"\u201cHas been moved\u201d tells us the change already happened, like simple past." },
+  { id:"t4", type:"reading", prompt:"Read this text message from Opal (Sydney public transport).",
+    html:`<div class="sms-phone">${smsHead("Opal","SMS","OP")}
+      <div class="sms-bubble">Your Opal card balance is low ($3.20). Top up before your next trip to avoid a fare check issue.</div>
+      <div class="sms-time">7:02 am</div></div>` },
+  { id:"t5", type:"dropdown", prompt:"Complete the advice about the Opal message: \u201cYou ___ top up before your next trip.\u201d",
+    options:["should","might","would"], correct:0,
+    explain:"\u2018Should\u2019 gives advice, which fits this reminder perfectly." },
+  { id:"t6", type:"reading", prompt:"Read this text message from a pharmacy in Campsie.",
+    html:`<div class="sms-phone">${smsHead("Campsie Chemist","SMS","CC")}
+      <div class="sms-bubble">Hi Mia, your prescription is ready for pickup at our Campsie store. Open until 6pm today.</div>
+      <div class="sms-time">1:47 pm</div></div>` },
+  { id:"t7", type:"mcq", prompt:"In this message, \u2018pickup\u2019 means...",
+    options:["To collect an item in person","A type of truck","To start again","An argument"], correct:0,
+    explain:"Here \u2018pickup\u2019 means going to collect the prescription in person." },
+  { id:"t7b", type:"dropdown", prompt:"Complete the advice about the pharmacy message: \u201cYou ___ pick it up before 6pm, or you will need to wait until tomorrow.\u201d",
+    options:["should","might","would"], correct:0,
+    explain:"\u2018Should\u2019 is used to give advice about what is a good idea to do." },
+  { id:"t8", type:"reading", prompt:"Read this text message from a real estate agent in St Leonards.",
+    html:`<div class="sms-phone">${smsHead("Ray White St Leonards","SMS","RW")}
+      <div class="sms-bubble">Reminder: property inspection tomorrow at 10am, 45 Elizabeth St, St Leonards.</div>
+      <div class="sms-time">4:20 pm</div>
+      <div class="sms-bubble from-me">___ you confirm your attendance, please?</div>
+      <div class="sms-time right">4:25 pm</div></div>` },
+  { id:"t9", type:"dropdown", prompt:"Choose the best word for the reply above: \u201c___ you confirm your attendance, please?\u201d",
+    options:["Should","Would","Need to"], correct:1,
+    explain:"\u2018Would you...?\u2019 is a polite way to ask someone to do something." },
+  { id:"t10", type:"highlight", prompt:"This SMS reply has one mistake. Click the word that needs \u2018to\u2019 added after it.",
+    words:["I","am","going","see","the","inspection","tomorrow."], wrongIndex:2,
+    correction:"Correct sentence: \u201cI am going to see the inspection tomorrow.\u201d (going to + base verb)" },
+  { id:"t11", type:"reading", prompt:"Read this text message from a gym in Sydney.",
+    html:`<div class="sms-phone">${smsHead("Fitness First","SMS","FF")}
+      <div class="sms-bubble">Hi Ella, your gym membership payment was declined yesterday. Please update your card details.</div>
+      <div class="sms-time">10:10 am</div></div>` },
+  { id:"t12", type:"mcq", prompt:"Why is \u2018was declined\u2019 (simple past) correct in the gym text?",
+    options:["It describes a routine that happens every day","It describes something that already happened yesterday","It describes something happening right now","It describes a future plan"], correct:1,
+    explain:"\u2018Yesterday\u2019 is a clear time marker for a finished, past event." },
+  { id:"t13", type:"mcq", prompt:"Look back at all the texts above. Which one is asking for action before a deadline?",
+    options:["The Opal text (top up before your next trip)","The pharmacy text (prescription ready)","The gym text (payment was declined)","The dental text (appointment moved)"], correct:0,
+    explain:"The Opal message tells you to act before your next trip, which is a deadline." },
+  { id:"t14", type:"text", prompt:"Write a short text reply to the dental clinic confirming the new appointment time. Try to use one modal verb (should, could, need to, might or would).",
+    keywords:["should","could","need to","might","would","yes","confirm","3:30","ok","okay"],
+    modelAnswer:"Hi, yes, I confirm 3:30pm today, thank you. I should be there on time." },
+
+  { id:"t14b", type:"reading", prompt:"Now look at some more everyday text messages, including personal messages between family and friends. Some of the words will be familiar from Ella and Jack's dialogue.",
+    html:`` },
+
+  { id:"t15", type:"reading", prompt:"Read this personal message thread between Ella and Jack after class.",
+    html:`<div class="sms-phone">${smsHead("Ella","Message","E","var(--teal)")}
+      <div class="sms-bubble">G'day Jack, no worries about being a bit late today. See you next week!</div>
+      <div class="sms-time">3:15 pm</div>
+      <div class="sms-bubble from-me">Thanks heaps Ella! Spot on, I'll set a reminder for the arvo class.</div>
+      <div class="sms-time right">3:20 pm</div></div>` },
+  { id:"t16", type:"mcq", prompt:"What is the purpose of Ella's text message?",
+    options:["To complain that Jack was late","To reassure Jack it is okay and confirm the next class","To ask Jack to pay for the class","To cancel the class"], correct:1,
+    explain:"Ella is reassuring Jack (\u201cno worries\u201d) and letting him know when the next class is." },
+  { id:"t17", type:"dropdown", prompt:"Complete Jack's reply: \u201cI'll ___ a reminder for the arvo class.\u201d",
+    options:["set","setting","sets"], correct:0,
+    explain:"After \u2018will\u2019 (I'll = I will) we use the base verb, so \u2018set\u2019 is correct." },
+
+  { id:"t18", type:"reading", prompt:"Read this personal message from a family member.",
+    html:`<div class="sms-phone">${smsHead("Mum","Message","M","var(--teal)")}
+      <div class="sms-bubble">Hi love, are you coming over this arvo? No worries if you're busy, just let me know. Dad said thanks heaps for your help last week.</div>
+      <div class="sms-time">11:02 am</div></div>` },
+  { id:"t19", type:"mcq", prompt:"In Mum's message, \u201cno worries if you're busy\u201d means...",
+    options:["It's fine, don't worry about it","You must come over right now","I am very angry with you","Be careful when you travel"], correct:0,
+    explain:"\u2018No worries\u2019 shows Mum is relaxed about it either way." },
+  { id:"t20", type:"mcq", prompt:"What is Mum asking Jack or Ella to do?",
+    options:["Come over this afternoon","Pay a bill online","Go to a dentist appointment","Top up an Opal card"], correct:0,
+    explain:"Mum is asking if they are coming over \u2018this arvo\u2019 (this afternoon)." },
+
+  { id:"t21", type:"reading", prompt:"Read this class reminder text from TAFE NSW.",
+    html:`<div class="sms-phone">${smsHead("TAFE NSW","SMS","TN")}
+      <div class="sms-bubble">This is a reminder that your class starts at 9am tomorrow at St Leonards. Please arrive on time to avoid a mistake with your attendance record.</div>
+      <div class="sms-time">6:45 pm</div></div>` },
+  { id:"t22", type:"mcq", prompt:"What is the purpose of this message from TAFE?",
+    options:["To sell a new course","To remind students about class time and encourage punctuality","To cancel the class","To ask for payment"], correct:1,
+    explain:"The word \u2018reminder\u2019 and the advice to \u2018arrive on time\u2019 show the purpose is to remind and encourage punctuality." },
+  { id:"t23", type:"dropdown", prompt:"Complete the sentence: \u201cPlease arrive on time to avoid a ___ with your attendance record.\u201d",
+    options:["mistake","mistaken","mistakes"], correct:0,
+    explain:"After \u2018a\u2019 we need a singular noun, so \u2018mistake\u2019 is correct." },
+
+  { id:"t24", type:"reading", prompt:"Read this appointment text from Centrelink.",
+    html:`<div class="sms-phone">${smsHead("Centrelink","SMS","CL")}
+      <div class="sms-bubble">You have an appointment on Thursday at 10am. Please be careful to bring your ID and Medicare card.</div>
+      <div class="sms-time">8:30 am</div></div>` },
+  { id:"t25", type:"mcq", prompt:"What must you bring to the Centrelink appointment?",
+    options:["Passport only","ID and Medicare card","Nothing","A friend"], correct:1,
+    explain:"The message asks you to \u2018bring your ID and Medicare card\u2019." },
+  { id:"t26", type:"highlight", prompt:"This sentence about the appointment has one mistake. Click the word that is wrong.",
+    words:["I","forget","my","appointment","yesterday."], wrongIndex:1,
+    correction:"Correct sentence: \u201cI forgot my appointment yesterday.\u201d (\u2018yesterday\u2019 needs simple past: forgot)" },
+
+  { id:"t27", type:"reading", prompt:"Read this reminder text from a local library.",
+    html:`<div class="sms-phone">${smsHead("Chatswood Library","SMS","CH")}
+      <div class="sms-bubble">G'day! Your book is due back this arvo. No worries if you need more time, just renew online.</div>
+      <div class="sms-time">9:10 am</div></div>` },
+  { id:"t28", type:"dropdown", prompt:"Complete the sentence: \u201cYour book ___ due back this arvo.\u201d",
+    options:["is","was","will be"], correct:0,
+    explain:"The book is due today (this arvo), so we use simple present \u2018is\u2019 for this current fact." },
+  { id:"t29", type:"mcq", prompt:"What can you do if you need more time with the library book?",
+    options:["Ignore the message","Renew it online","Pay a fine immediately","Return it early"], correct:1,
+    explain:"The message says, \u201cNo worries if you need more time, just renew online.\u201d" }
+];
+
+/* ---- PART 4: SMS REPLY SIMULATORS (12 items) ---- */
+/* Each item shows a live incoming text. Learners tap the best reply.
+   Some replies mean "don't send a text" (noReply:true), either because
+   no reply is needed, or because the message could be a scam. */
+PARTS[3].items = [
+  { id:"r1", type:"smsreply", contact:"Bondi Junction Dental Care", subtitle:"SMS", initials:"BD",
+    incoming:"Hi Jack, this is a reminder that your appointment has been moved to 3:30pm today. Reply YES to confirm.",
+    timestamp:"9:14 am",
+    options:[
+      { label:"YES", correct:true, followUp:"Thanks Jack, see you at 3:30pm today!" },
+      { label:"Hello, how are you?", correct:false, feedback:"This does not answer what the clinic asked. Reply YES to confirm the new time." },
+      { label:"Do not reply, this could be a scam", correct:false, noReply:true, feedback:"This is a genuine reminder from your own dental clinic, so it is safe to reply." }
+    ] },
+  { id:"r2", type:"smsreply", contact:"Opal", subtitle:"SMS", initials:"OP",
+    incoming:"Your Opal card balance is low ($3.20). Top up before your next trip.",
+    timestamp:"7:02 am",
+    options:[
+      { label:"No reply needed, I'll top up online", correct:true, noReply:true },
+      { label:"Hello, how are you?", correct:false, feedback:"This message is just information, not a question, so this reply does not fit." },
+      { label:"Do not reply, this could be a scam", correct:false, noReply:true, feedback:"This is a normal Opal balance reminder, not a scam. It just does not need a text reply." }
+    ] },
+  { id:"r3", type:"smsreply", contact:"Campsie Chemist", subtitle:"SMS", initials:"CC",
+    incoming:"Hi Mia, your prescription is ready for pickup at our Campsie store. Open until 6pm today.",
+    timestamp:"1:47 pm",
+    options:[
+      { label:"No reply needed, I'll collect it before 6pm", correct:true, noReply:true },
+      { label:"Hello, how are you?", correct:false, feedback:"This message is just information about your prescription, so this reply does not fit." },
+      { label:"Do not reply, this could be a scam", correct:false, noReply:true, feedback:"This is a normal pharmacy pickup notice, not a scam. It just does not need a text reply." }
+    ] },
+  { id:"r4", type:"smsreply", contact:"Ray White St Leonards", subtitle:"SMS", initials:"RW",
+    incoming:"Reminder: property inspection tomorrow at 10am, 45 Elizabeth St, St Leonards. Would you confirm your attendance, please?",
+    timestamp:"4:20 pm",
+    options:[
+      { label:"YES, I will be there", correct:true, followUp:"Great, see you at 10am tomorrow." },
+      { label:"Hello, how are you?", correct:false, feedback:"The agent asked you to confirm your attendance, so answer that question directly." },
+      { label:"Do not reply, this could be a scam", correct:false, noReply:true, feedback:"This is a genuine message about a property you are inspecting, so it is safe to reply." }
+    ] },
+  { id:"r5", type:"smsreply", contact:"Fitness First", subtitle:"SMS", initials:"FF",
+    incoming:"Hi Ella, your gym membership payment was declined yesterday. Please update your card details.",
+    timestamp:"10:10 am",
+    options:[
+      { label:"OK, I will update my card details today", correct:true, followUp:"Thanks Ella, you can update your card in the app or at the front desk." },
+      { label:"Hello, how are you?", correct:false, feedback:"This does not deal with the payment problem the gym is telling you about." },
+      { label:"Do not reply, this could be a scam", correct:false, noReply:true, feedback:"This is a reminder from your own gym. If you are ever unsure, check the official app directly instead of a link." }
+    ] },
+  { id:"r6", type:"smsreply", contact:"Ella", subtitle:"Message", initials:"E", avatarColor:"var(--teal)",
+    incoming:"G'day Jack, no worries about being a bit late today. See you next week!",
+    timestamp:"3:15 pm",
+    options:[
+      { label:"Thanks heaps Ella! Spot on, see you next week.", correct:true, followUp:"No worries, have a good week!" },
+      { label:"Hello, how are you?", correct:false, feedback:"Ella already greeted you and told you about next week, so reply to what she actually said." },
+      { label:"Do not reply, this could be a scam", correct:false, noReply:true, feedback:"This is a friendly message from your classmate, not a scam." }
+    ] },
+  { id:"r7", type:"smsreply", contact:"Mum", subtitle:"Message", initials:"M", avatarColor:"var(--teal)",
+    incoming:"Hi love, are you coming over this arvo? No worries if you're busy, just let me know. Dad said thanks heaps for your help last week.",
+    timestamp:"11:02 am",
+    options:[
+      { label:"Yes, I'll come over this arvo, thanks Mum!", correct:true, followUp:"Lovely, see you soon!" },
+      { label:"Hello, how are you?", correct:false, feedback:"Mum asked you a direct question, so let her know if you are coming over." },
+      { label:"Do not reply, this could be a scam", correct:false, noReply:true, feedback:"This is a message from your family, not a scam." }
+    ] },
+  { id:"r8", type:"smsreply", contact:"TAFE NSW", subtitle:"SMS", initials:"TN",
+    incoming:"This is a reminder that your class starts at 9am tomorrow at St Leonards. Please arrive on time to avoid a mistake with your attendance record.",
+    timestamp:"6:45 pm",
+    options:[
+      { label:"No reply needed, I'll be there at 9am", correct:true, noReply:true },
+      { label:"Hello, how are you?", correct:false, feedback:"This is just a class reminder, so this reply does not fit." },
+      { label:"Do not reply, this could be a scam", correct:false, noReply:true, feedback:"This is a genuine reminder from your own TAFE class, not a scam. It just does not need a reply." }
+    ] },
+  { id:"r9", type:"smsreply", contact:"Centrelink", subtitle:"SMS", initials:"CL",
+    incoming:"You have an appointment on Thursday at 10am. Please be careful to bring your ID and Medicare card.",
+    timestamp:"8:30 am",
+    options:[
+      { label:"No reply needed, I will bring my ID and Medicare card", correct:true, noReply:true },
+      { label:"Hello, how are you?", correct:false, feedback:"This is just an appointment reminder, so this reply does not fit." },
+      { label:"Do not reply, this could be a scam", correct:false, noReply:true, feedback:"This message only reminds you of a real appointment. It does not ask you to click a link or pay money, so it is not a scam." }
+    ] },
+  { id:"r10", type:"smsreply", contact:"Chatswood Library", subtitle:"SMS", initials:"CH",
+    incoming:"G'day! Your book is due back this arvo. No worries if you need more time, just renew online.",
+    timestamp:"9:10 am",
+    options:[
+      { label:"No reply needed, I'll renew it online", correct:true, noReply:true },
+      { label:"Hello, how are you?", correct:false, feedback:"This is just a library reminder, so this reply does not fit." },
+      { label:"Do not reply, this could be a scam", correct:false, noReply:true, feedback:"This is a normal library reminder, not a scam. It just does not need a text reply." }
+    ] },
+  { id:"r11", type:"smsreply", contact:"AusPost", subtitle:"SMS", initials:"AP",
+    incoming:"AusPost: Your parcel could not be delivered. A $2.99 redelivery fee is required. Pay now: auspost-redeliver.com",
+    timestamp:"2:47 pm",
+    options:[
+      { label:"Pay now through the link", correct:false, feedback:"Never click links or pay fees from unexpected delivery texts. Real delivery companies do not ask for surprise payments by text." },
+      { label:"Hello, how are you?", correct:false, feedback:"This message is not from a person, so this reply does not fit. Look again at what the text is really asking you to do." },
+      { label:"Do not reply, this could be a scam", correct:true, noReply:true }
+    ] },
+  { id:"r12", type:"smsreply", contact:"myGov", subtitle:"SMS", initials:"MG",
+    incoming:"myGov: You are eligible for a $985.00 tax refund. Click here to claim: mygov-refund-au.com",
+    timestamp:"12:03 pm",
+    options:[
+      { label:"Click the link to claim my refund", correct:false, feedback:"Real myGov messages never ask you to claim a refund through a text link. This is a common scam." },
+      { label:"Hello, how are you?", correct:false, feedback:"This message is not from a person, so this reply does not fit. Look again at what the text is really asking you to do." },
+      { label:"Do not reply, this could be a scam", correct:true, noReply:true }
+    ] }
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let currentPart = 0; // 0,1,2, then 3 = results
+const answered = {}; // id -> true/false correctness or true for answered
+const TOTAL_ITEMS = PARTS.reduce((n,p)=> n + p.items.filter(it=>it.type!=="reading").length, 0);
+
+function countableItems(part){
+  return part.items.filter(it=>it.type!=="reading");
+}
+
+function isAnswered(id){ return Object.prototype.hasOwnProperty.call(answered,id); }
+function isCorrect(id){ return answered[id] === true; }
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+const mainArea = document.getElementById("mainArea");
+const dotsRow = document.getElementById("dotsRow");
+
+function buildDots(){
+  dotsRow.innerHTML = "";
+  const labels = PARTS.map((p,i)=> "Part " + (i+1));
+  labels.push("Results");
+  labels.forEach((label, idx)=>{
+    const btn = document.createElement("button");
+    btn.className = "dot-btn";
+    btn.textContent = label;
+    btn.addEventListener("click", ()=> showPart(idx));
+    dotsRow.appendChild(btn);
+  });
+  refreshDots();
+}
+
+function refreshDots(){
+  const btns = dotsRow.querySelectorAll(".dot-btn");
+  btns.forEach((btn, idx)=>{
+    btn.classList.toggle("active", idx === currentPart);
+    if (idx < PARTS.length){
+      const items = countableItems(PARTS[idx]);
+      const done = items.every(it=>isAnswered(it.id));
+      btn.classList.toggle("done", done && items.length>0);
+    }
+  });
+}
+
+function updateProgressBar(){
+  const answeredCount = Object.keys(answered).filter(k=> !k.includes("__")).length;
+  const pct = Math.round((answeredCount / TOTAL_ITEMS) * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressText").textContent = answeredCount + " of " + TOTAL_ITEMS + " answered";
+}
+
+function showPart(idx){
+  currentPart = idx;
+  refreshDots();
+  if (idx === PARTS.length){
+    renderResults();
+  } else {
+    renderPart(idx);
+  }
+  window.scrollTo({top:0, behavior:"auto"});
+}
+
+function renderPart(idx){
+  const part = PARTS[idx];
+  const items = countableItems(part);
+  const correctCount = items.filter(it=>isCorrect(it.id)).length;
+  const answeredCount = items.filter(it=>isAnswered(it.id)).length;
+
+  let html = `<div class="part-section visible">
+    <div class="part-header"><h2>${part.title}</h2><p>${part.subtitle}</p></div>
+    <div class="live-counter" id="liveCounter">This part: ${answeredCount} of ${items.length} answered &middot; ${correctCount} correct</div>
+    <div id="itemsHolder"></div>
+    <div class="nav-buttons">
+      <button class="nav-btn secondary" id="prevBtn" ${idx===0 ? "disabled" : ""}>&larr; Previous part</button>
+      <button class="nav-btn retry" id="retryBtn">Retry this part</button>
+      <button class="nav-btn primary" id="nextBtn">${idx===PARTS.length-1 ? "See results" : "Next part \u2192"}</button>
+    </div>
+  </div>`;
+  mainArea.innerHTML = html;
+
+  const holder = document.getElementById("itemsHolder");
+  let counter = 0;
+  part.items.forEach((item)=>{
+    if (item.type !== "reading") counter++;
+    holder.appendChild(renderItem(item, counter));
+  });
+
+  document.getElementById("prevBtn").addEventListener("click", ()=> showPart(idx-1));
+  document.getElementById("nextBtn").addEventListener("click", ()=> showPart(idx+1));
+  document.getElementById("retryBtn").addEventListener("click", ()=> retryPart(idx));
+}
+
+function retryPart(idx){
+  PARTS[idx].items.forEach(it=>{
+    if (it.type !== "reading") delete answered[it.id];
+  });
+  updateProgressBar();
+  renderPart(idx);
+}
+
+function refreshLiveCounter(idx){
+  const items = countableItems(PARTS[idx]);
+  const correctCount = items.filter(it=>isCorrect(it.id)).length;
+  const answeredCount = items.filter(it=>isAnswered(it.id)).length;
+  const el = document.getElementById("liveCounter");
+  if (el) el.textContent = `This part: ${answeredCount} of ${items.length} answered \u00b7 ${correctCount} correct`;
+  refreshDots();
+}
+
+const HINTS = {
+  dropdown: "Tip: look for time words like \u2018every day\u2019, \u2018yesterday\u2019 or \u2018right now\u2019: they tell you which word fits.",
+  mcq: "Tip: read the question again and think about exactly what it is asking before you choose.",
+  highlight: "Tip: read the sentence aloud. Which word sounds wrong to your ear?",
+  text: "Tip: try using a modal verb like should, could, need to, might or would in your reply.",
+  smsreply: "Tip: think about what the message is really asking you to do, and check whether it looks trustworthy."
+};
+
+function renderItem(item, number){
+  const card = document.createElement("div");
+  card.className = "item-card";
+
+  if (item.type === "reading"){
+    card.innerHTML = `<p class="prompt">${item.prompt}</p>${item.html}`;
+    return card;
+  }
+
+  const typeLabel = {mcq:"Multiple choice", dropdown:"Choose the word", highlight:"Fix the mistake", text:"Write your answer", smsreply:"SMS reply"}[item.type] || "";
+  const promptText = item.prompt || "Read the message below, then tap the reply you would send, or choose not to reply.";
+  let inner = `<span class="item-type-tag">${typeLabel}</span>
+    <div class="item-top-row prompt-row">
+      <p class="prompt"><span class="item-number">${number}</span>${promptText}</p>
+      <button type="button" class="hint-btn" aria-label="Show a hint">?</button>
+    </div>
+    <div class="hint-box" style="display:none;">${HINTS[item.type] || ""}</div>`;
+  card.innerHTML = inner;
+  const hintBtn = card.querySelector(".hint-btn");
+  const hintBox = card.querySelector(".hint-box");
+  hintBtn.addEventListener("click", ()=>{
+    hintBox.style.display = (hintBox.style.display === "none") ? "block" : "none";
+  });
+
+  if (item.type === "mcq"){
+    const optsWrap = document.createElement("div");
+    optsWrap.className = "options";
+    item.options.forEach((optText, i)=>{
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.textContent = optText;
+      if (isAnswered(item.id)){
+        btn.disabled = true;
+        if (i === item.correct) btn.classList.add("correct");
+        else if (answered[item.id+"__choice"] === i) btn.classList.add("incorrect");
+      }
+      btn.addEventListener("click", ()=>{
+        if (isAnswered(item.id)) return;
+        const correct = (i === item.correct);
+        answered[item.id] = correct;
+        answered[item.id+"__choice"] = i;
+        updateProgressBar();
+        rerenderSingleItem(card, item, number);
+        refreshLiveCounter(currentPart);
+      });
+      optsWrap.appendChild(btn);
+    });
+    card.appendChild(optsWrap);
+    if (isAnswered(item.id)){
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (isCorrect(item.id) ? "good" : "bad");
+      fb.textContent = (isCorrect(item.id) ? "Correct! " : "Not quite. ") + item.explain;
+      card.appendChild(fb);
+    }
+  }
+
+  else if (item.type === "dropdown"){
+    const grid = document.createElement("div");
+    grid.className = "word-grid";
+    item.options.forEach((optText, i)=>{
+      const btn = document.createElement("button");
+      btn.className = "word-choice-btn";
+      btn.textContent = optText;
+      if (isAnswered(item.id)){
+        btn.disabled = true;
+        if (i === item.correct) btn.classList.add("correct");
+        else if (answered[item.id+"__choice"] === i) btn.classList.add("incorrect");
+      }
+      btn.addEventListener("click", ()=>{
+        if (isAnswered(item.id)) return;
+        const correct = (i === item.correct);
+        answered[item.id] = correct;
+        answered[item.id+"__choice"] = i;
+        updateProgressBar();
+        rerenderSingleItem(card, item, number);
+        refreshLiveCounter(currentPart);
+      });
+      grid.appendChild(btn);
+    });
+    card.appendChild(grid);
+    if (isAnswered(item.id)){
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (isCorrect(item.id) ? "good" : "bad");
+      fb.textContent = (isCorrect(item.id) ? "Correct! " : "Not quite. The correct answer is \u201c" + item.options[item.correct] + "\u201d. ") + item.explain;
+      card.appendChild(fb);
+    }
+  }
+
+  else if (item.type === "highlight"){
+    const sentenceWrap = document.createElement("div");
+    sentenceWrap.className = "word-sentence";
+    const locked = isAnswered(item.id);
+    item.words.forEach((word, i)=>{
+      const tok = document.createElement("button");
+      tok.className = "word-token";
+      tok.textContent = word;
+      if (locked){
+        tok.classList.add("locked");
+        tok.disabled = true;
+        if (i === item.wrongIndex) tok.classList.add("correct-word");
+        if (answered[item.id+"__choice"] === i && i !== item.wrongIndex) tok.classList.add("wrong-pick");
+      }
+      tok.addEventListener("click", ()=>{
+        if (isAnswered(item.id)) return;
+        const correct = (i === item.wrongIndex);
+        answered[item.id] = correct;
+        answered[item.id+"__choice"] = i;
+        updateProgressBar();
+        rerenderSingleItem(card, item, number);
+        refreshLiveCounter(currentPart);
+      });
+      sentenceWrap.appendChild(tok);
+    });
+    card.appendChild(sentenceWrap);
+    if (locked){
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (isCorrect(item.id) ? "good" : "bad");
+      fb.textContent = (isCorrect(item.id) ? "Correct! " : "Not quite. Look at the word in green. ") + item.correction;
+      card.appendChild(fb);
+    }
+  }
+
+  else if (item.type === "text"){
+    const ta = document.createElement("textarea");
+    ta.className = "answer-text";
+    ta.placeholder = "Type your reply here...";
+    if (isAnswered(item.id)){
+      ta.disabled = true;
+      ta.value = answered[item.id+"__text"] || "";
+    }
+    card.appendChild(ta);
+    if (!isAnswered(item.id)){
+      const btn = document.createElement("button");
+      btn.className = "check-btn";
+      btn.textContent = "Check my answer";
+      btn.addEventListener("click", ()=>{
+        const val = ta.value.trim();
+        if (val.length < 3) return;
+        const lower = val.toLowerCase();
+        const hitsModal = item.keywords.some(k=>lower.includes(k));
+        answered[item.id] = hitsModal;
+        answered[item.id+"__text"] = val;
+        updateProgressBar();
+        rerenderSingleItem(card, item, number);
+        refreshLiveCounter(currentPart);
+      });
+      card.appendChild(btn);
+    } else {
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (isCorrect(item.id) ? "good" : "info");
+      fb.textContent = (isCorrect(item.id) ? "Good work. Your reply confirms and uses natural language. " : "Here is a model answer to compare: ") + "\"" + item.modelAnswer + "\"";
+      card.appendChild(fb);
+    }
+  }
+
+  else if (item.type === "smsreply"){
+    const phone = document.createElement("div");
+    phone.className = "sms-phone";
+    phone.innerHTML = smsHead(item.contact, item.subtitle, item.initials, item.avatarColor);
+    const thread = document.createElement("div");
+    thread.className = "sms-thread";
+    thread.innerHTML = `<div class="sms-bubble">${item.incoming}</div><div class="sms-time">${item.timestamp}</div>`;
+    phone.appendChild(thread);
+    card.appendChild(phone);
+
+    const locked = isAnswered(item.id);
+    if (locked){
+      const chosenIdx = answered[item.id+"__choice"];
+      const chosen = item.options[chosenIdx];
+      if (chosen.noReply){
+        const note = document.createElement("div");
+        note.className = "sms-bubble system-note " + (isCorrect(item.id) ? "good-note" : "bad-note");
+        note.textContent = isCorrect(item.id)
+          ? "You chose not to send a text reply."
+          : "You chose not to reply, but check the feedback below.";
+        thread.appendChild(note);
+      } else {
+        const myBubble = document.createElement("div");
+        myBubble.className = "sms-bubble from-me";
+        myBubble.textContent = chosen.label;
+        thread.appendChild(myBubble);
+        if (isCorrect(item.id) && chosen.followUp){
+          const followUp = document.createElement("div");
+          followUp.className = "sms-bubble";
+          followUp.textContent = chosen.followUp;
+          thread.appendChild(followUp);
+        }
+      }
+    }
+
+    const optsWrap = document.createElement("div");
+    optsWrap.className = "options";
+    optsWrap.style.marginTop = "14px";
+    item.options.forEach((opt, i)=>{
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.textContent = opt.label;
+      if (locked){
+        btn.disabled = true;
+        if (opt.correct) btn.classList.add("correct");
+        else if (answered[item.id+"__choice"] === i) btn.classList.add("incorrect");
+      }
+      btn.addEventListener("click", ()=>{
+        if (isAnswered(item.id)) return;
+        answered[item.id] = !!opt.correct;
+        answered[item.id+"__choice"] = i;
+        updateProgressBar();
+        rerenderSingleItem(card, item, number);
+        refreshLiveCounter(currentPart);
+      });
+      optsWrap.appendChild(btn);
+    });
+    card.appendChild(optsWrap);
+
+    if (locked){
+      const chosenIdx2 = answered[item.id+"__choice"];
+      const chosenOpt = item.options[chosenIdx2];
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (isCorrect(item.id) ? "good" : "bad");
+      fb.textContent = (isCorrect(item.id) ? "Correct! " : "Not quite. ") + (chosenOpt.feedback || "Well done.");
+      card.appendChild(fb);
+    }
+  }
+
+  return card;
+}
+
+function rerenderSingleItem(oldCard, item, number){
+  const newCard = renderItem(item, number);
+  oldCard.replaceWith(newCard);
+}
+
+function renderResults(){
+  let totalCorrect = 0;
+  let breakdownHtml = "";
+  PARTS.forEach(part=>{
+    const items = countableItems(part);
+    const correct = items.filter(it=>isCorrect(it.id)).length;
+    totalCorrect += correct;
+    breakdownHtml += `<div><span>${part.title}</span><span>${correct} / ${items.length}</span></div>`;
+  });
+
+  mainArea.innerHTML = `<div class="results-card">
+    <h2>Your results</h2>
+    <div class="big-score">${totalCorrect} / ${TOTAL_ITEMS}</div>
+    <div class="breakdown">${breakdownHtml}</div>
+    <div class="nav-buttons">
+      <button class="nav-btn secondary" id="backBtn">&larr; Back to Part ${PARTS.length}</button>
+      <button class="nav-btn retry" id="startOverBtn">Start over (all parts)</button>
+    </div>
+  </div>`;
+
+  document.getElementById("backBtn").addEventListener("click", ()=> showPart(PARTS.length-1));
+  document.getElementById("startOverBtn").addEventListener("click", ()=>{
+    Object.keys(answered).forEach(k=> delete answered[k]);
+    updateProgressBar();
+    showPart(0);
+  });
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+buildDots();
+updateProgressBar();
+showPart(0);
+</script>
+</body>
+</html>
